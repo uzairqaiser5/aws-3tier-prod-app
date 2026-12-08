@@ -13,7 +13,7 @@ spec:
         app: app-tier
     spec:
       nodeSelector:
-        eks.amazonaws.com/nodegroup: app-tier-nodes-v2
+        eks.amazonaws.com/nodegroup: app-tier-nodes_v2
       containers:
         - name: app
           image: 419784061735.dkr.ecr.ap-southeast-2.amazonaws.com/media-app:latest
