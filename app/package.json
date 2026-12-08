@@ -1,0 +1,10 @@
+{
+  "name": "media-app-tier",
+  "version": "1.0.0",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0",
+    "ioredis": "^5.4.1"
+  }
+}

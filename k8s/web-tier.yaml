@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-tier
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-tier
+  template:
+    metadata:
+      labels:
+        app: web-tier
+    spec:
+      nodeSelector:
+        eks.amazonaws.com/nodegroup: web-tier-nodes
+      containers:
+        - name: web
+          image: 419784061735.dkr.ecr.ap-southeast-2.amazonaws.com/media-web:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-tier-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: web-tier
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web-tier-ingress
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-tier-svc
+                port:
+                  number: 80

@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-tier
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-tier
+  template:
+    metadata:
+      labels:
+        app: app-tier
+    spec:
+      nodeSelector:
+        eks.amazonaws.com/nodegroup: app-tier-nodes-v2
+      containers:
+        - name: app
+          image: 419784061735.dkr.ecr.ap-southeast-2.amazonaws.com/media-app:latest
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: backend-secrets
+          volumeMounts:
+            - name: efs-storage
+              mountPath: /data/efs
+      volumes:
+        - name: efs-storage
+          persistentVolumeClaim:
+            claimName: efs-claim
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-tier-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: app-tier
+  ports:
+    - port: 80
+      targetPort: 3000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-tier-ingress
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internal
+    alb.ingress.kubernetes.io/target-type: ip
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: app-tier-svc
+                port:
+                  number: 80

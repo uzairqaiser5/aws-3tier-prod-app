@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AWS 3-Tier Production Architecture</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #f8fafc; }
+    button { background: #38bdf8; color: #0f172a; border: none; padding: 12px 20px; font-size: 16px; font-weight: 600; border-radius: 6px; cursor: pointer; }
+    pre { background: #1e293b; padding: 16px; border-radius: 8px; overflow-x: auto; border: 1px solid #334155; }
+  </style>
+</head>
+<body>
+  <h1>AWS 3-Tier EKS Production Architecture</h1>
+  <p>Traffic Path: <strong>CloudFront + WAF &rarr; External ALB &rarr; Web Pod (Nginx) &rarr; Internal ALB &rarr; App Pod &rarr; EFS / Valkey / RDS</strong></p>
+  <button onclick="runTest()">Test Full Backend Stack</button>
+  <pre id="output">Click the button above to test EFS, Valkey Cache, RDS MySQL, and S3...</pre>
+  <script>
+    async function runTest() {
+      const out = document.getElementById('output');
+      out.textContent = 'Running live checks across Internal ALB...';
+      try {
+        const res = await fetch('/api/test-all');
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = 'Error reaching App Tier: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
