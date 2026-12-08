@@ -1,0 +1,43 @@
+name: Build and Deploy to AWS EKS
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  AWS_REGION: ap-southeast-2
+  ECR_REGISTRY: 419784061735.dkr.ecr.ap-southeast-2.amazonaws.com
+  EKS_CLUSTER: prod-media-cluster
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push App & Web Docker images
+        run: |
+          docker build -t $ECR_REGISTRY/media-app:latest ./app
+          docker push $ECR_REGISTRY/media-app:latest
+
+          docker build -t $ECR_REGISTRY/media-web:latest ./web
+          docker push $ECR_REGISTRY/media-web:latest
+
+      - name: Update kubeconfig and deploy to EKS
+        run: |
+          aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER
+          kubectl apply -f k8s/app-tier.yaml
+          kubectl apply -f k8s/web-tier.yaml
+          kubectl rollout restart deployment/app-tier deployment/web-tier
