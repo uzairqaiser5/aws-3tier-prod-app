@@ -17,7 +17,6 @@ const dbConfig = {
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   password: process.env.DB_PASS,
-  database: process.env.DB_NAME,
   ssl: { rejectUnauthorized: false },
   allowPublicKeyRetrieval: true
 };
@@ -54,12 +53,15 @@ app.get('/api/test-all', async (req, res) => {
 
   // 3. Test RDS MySQL
   try {
+    const dbName = process.env.DB_NAME || 'prod_mysql_db';
     const conn = await mysql.createConnection(dbConfig);
+    await conn.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\``);
+    await conn.query(`USE \`${dbName}\``);
     await conn.execute('CREATE TABLE IF NOT EXISTS visits (id INT AUTO_INCREMENT PRIMARY KEY, ts VARCHAR(64))');
     await conn.execute('INSERT INTO visits (ts) VALUES (?)', [new Date().toISOString()]);
     const [rows] = await conn.execute('SELECT COUNT(*) AS total FROM visits');
     await conn.end();
-    results.rds = { ok: true, totalRows: rows[0].total };
+    results.rds = { ok: true, database: dbName, totalRows: rows[0].total };
   } catch (e) {
     results.rds = { ok: false, error: e.message };
   }
