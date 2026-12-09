@@ -125,27 +125,35 @@ The frontend includes a **"Test Full Backend Stack"** diagnostic panel that trig
 #### 1. End-to-End Frontend & Backend Health Verification
 > *Shows the live CloudFront HTTPS endpoint returning `"ok": true` across S3, EFS, ElastiCache Valkey, and RDS MySQL.*
 >
-> ![Live Full Stack Verification](docs/images/02-live-app-verification.png)
+> <img width="1593" height="791" alt="image" src="https://github.com/user-attachments/assets/423bc4fe-c0ef-484e-8297-5c7f982c57bb" />
+
+
 
 #### 2. CloudFront Edge Headers & WAF Protection (Chrome DevTools)
 > *Verifies `Via: 1.1 ...cloudfront.net`, `X-Amz-Cf-Pop`, and `X-Cache` headers confirming edge routing.*
 >
-> ![CloudFront DevTools Headers](docs/images/03-cloudfront-devtools-headers.png)
+> <img width="1004" height="776" alt="image" src="https://github.com/user-attachments/assets/9e193ba2-a47a-4b32-9099-956cede6b5a1" />
+
 
 #### 3. Amazon EKS Cluster & Running Pods (`kubectl get pods / ingress`)
 > *Shows `web-tier` and `app-tier` pods in `1/1 Running` state alongside External and Internal ALBs.*
 >
-> ![EKS Pods and Ingress](docs/images/04-eks-pods-ingress.png)
+> <img width="1366" height="827" alt="image" src="https://github.com/user-attachments/assets/6f6be8c1-f2c1-4ea0-a9d2-1ffc6e7e181d" />
+
 
 #### 4. AWS Load Balancers (External & Internal ALBs)
 > *Shows the two-tier ingress architecture in EC2 > Load Balancers.*
 >
-> ![AWS Application Load Balancers](docs/images/05-ec2-load-balancers.png)
+> <img width="1915" height="730" alt="image" src="https://github.com/user-attachments/assets/8da38f00-739d-4f49-8620-cf91e3b85db2" />
+
 
 #### 5. Data Tier: RDS MySQL, ElastiCache Valkey & EFS
 > *Shows active database, cache cluster, and EFS mount targets inside private VPC subnets.*
 >
-> ![AWS Data Tier Services](docs/images/06-data-tier-rds-valkey-efs.png)
+> <img width="1880" height="839" alt="image" src="https://github.com/user-attachments/assets/a8bcf4ce-729f-4df2-ad1a-8c6e0d1c9e3c" />
+> <img width="1750" height="891" alt="image" src="https://github.com/user-attachments/assets/a98263de-e963-470c-a219-498ef0363f76" />
+> <img width="1531" height="587" alt="image" src="https://github.com/user-attachments/assets/8ca44320-ee10-46c7-8c5c-b0da57d389b4" />
+
 
 ---
 
