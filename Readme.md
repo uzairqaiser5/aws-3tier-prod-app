@@ -214,15 +214,13 @@ Real-world cloud deployments rarely work on the first try. Below are the key pro
 
 ## 📸 Screenshot Checklist for Showcase
 
-Create a `docs/images/` folder in your repository and save your AWS screenshots with these exact filenames so every image in this `README.md` renders automatically:
+1. — Visual diagram of your 3-tier architecture.
+> <img width="1728" height="2304" alt="Gemini_Generated_Image_7tk08k7tk08k7tk0" src="https://github.com/user-attachments/assets/98cd18c5-7dc4-44c1-bd10-030082db9ec8" />
+2.  — Your CloudFront web page (`https://d1r6nmg8k5klab.cloudfront.net`) showing the full green JSON output (`s3Bucket`, `efs`, `valkey`, `rds`).
+> <img width="1119" height="616" alt="image" src="https://github.com/user-attachments/assets/87ef6b66-a4a2-40f0-a2d7-f37d0bff2111" />
+3.  — Successful green workflow run in github repository's **Actions** tab.
+> <img width="1230" height="397" alt="image" src="https://github.com/user-attachments/assets/e0b0f101-b6d4-4fde-a9b1-9a69f5a9e4ee" />
 
-1. `docs/images/01-architecture-diagram.png` — Visual diagram of your 3-tier architecture.
-2. `docs/images/02-live-app-verification.png` — Your CloudFront web page (`https://d1r6nmg8k5klab.cloudfront.net`) showing the full green JSON output (`s3Bucket`, `efs`, `valkey`, `rds`).
-3. `docs/images/03-cloudfront-devtools-headers.png` — Chrome DevTools **Network** tab showing `Via: CloudFront`, `X-Amz-Cf-Pop`, and `X-Cache` headers.
-4. `docs/images/04-eks-pods-ingress.png` — CloudShell output of `kubectl get pods -o wide` and `kubectl get ingress`.
-5. `docs/images/05-ec2-load-balancers.png` — AWS Console **EC2 > Load Balancers** showing both the External ALB and Internal ALB, plus the External ALB Security Group with `pl-b8a742d1`.
-6. `docs/images/06-data-tier-rds-valkey-efs.png` — AWS Console views of `prod-mysql-db` (RDS), ElastiCache Valkey, and EFS (`fs-0a1a2e9a400857856`).
-7. `docs/images/07-github-actions-cicd.png` — Successful green workflow run in your repository's **Actions** tab.
 
 ---
 
